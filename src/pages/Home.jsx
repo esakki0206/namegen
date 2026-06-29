@@ -1,35 +1,42 @@
 import { motion } from 'framer-motion';
 import { pageTransition } from '../utils/animations';
-import Hero from '../components/sections/Hero';
-import LogoMarquee from '../components/sections/LogoMarquee';
-import StatsBar from '../components/sections/StatsBar';
-import ServicesPreview from '../components/sections/ServicesPreview';
-import AboutPreview from '../components/sections/AboutPreview';
-import ProcessTimeline from '../components/sections/ProcessTimeline';
-import PortfolioPreview from '../components/sections/PortfolioPreview';
-import TestimonialsCarousel from '../components/sections/TestimonialsCarousel';
-import TeamPreview from '../components/sections/TeamPreview';
-import FAQAccordion from '../components/sections/FAQAccordion';
-import CTABanner from '../components/sections/CTABanner';
+import NamingTheatre from '../components/sections/NamingTheatre';
+import TransmutationWall from '../components/sections/TransmutationWall';
+import WorkshopProcess from '../components/sections/WorkshopProcess';
+import VoicesWall from '../components/sections/VoicesWall';
+import CraftShowcase from '../components/sections/CraftShowcase';
+import ConstellationStats from '../components/sections/ConstellationStats';
+import TeamCluster from '../components/sections/TeamCluster';
+import StoryBeginsCTA from '../components/sections/StoryBeginsCTA';
 
 /**
- * Home page assembling all section components in the specified order.
- * Each section alternates between #FAFFFE and #F0FDFA backgrounds.
+ * Home page — "The Alchemy of Naming"
+ *
+ * An immersive homepage experience that flows through 8 distinct sections,
+ * transitioning from a dark cinematic hero through warm cream midtones
+ * and back to darkness, creating a bookend narrative structure.
+ *
+ * Section flow:
+ * 1. NamingTheatre — Dark cinematic hero with typographic performance
+ * 2. TransmutationWall — Portfolio transformations in dark teal
+ * 3. WorkshopProcess — Zigzag process panels in warm cream
+ * 4. VoicesWall — Masonry testimonial wall in soft white
+ * 5. CraftShowcase — Interactive tabbed services explorer
+ * 6. ConstellationStats — Dark constellation stat card
+ * 7. TeamCluster — Overlapping circle avatars in cream
+ * 8. StoryBeginsCTA — Dark closing CTA (bookend)
  */
 export default function Home() {
   return (
     <motion.div {...pageTransition}>
-      <Hero />
-      <LogoMarquee />
-      <StatsBar />
-      <ServicesPreview />
-      <AboutPreview />
-      <ProcessTimeline />
-      <PortfolioPreview />
-      <TestimonialsCarousel />
-      <TeamPreview />
-      <FAQAccordion />
-      <CTABanner />
+      <NamingTheatre />
+      <TransmutationWall />
+      <WorkshopProcess />
+      <VoicesWall />
+      <CraftShowcase />
+      <ConstellationStats />
+      <TeamCluster />
+      <StoryBeginsCTA />
     </motion.div>
   );
 }
