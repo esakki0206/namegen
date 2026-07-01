@@ -108,7 +108,7 @@ export default function TransmutationWall() {
                 key={project.id}
                 variants={cardReveal}
                 className={`group relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/[0.06] bg-white/[0.03] backdrop-blur-sm hover:border-forge-teal/20 transition-all duration-500 ${
-                  isLarge ? 'w-[340px] md:w-[440px]' : 'w-[300px] md:w-[360px]'
+                  isLarge ? 'w-[280px] sm:w-[340px] md:w-[440px]' : 'w-[260px] sm:w-[300px] md:w-[360px]'
                 }`}
               >
                 {/* Card gradient header */}

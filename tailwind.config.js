@@ -56,8 +56,8 @@ export default {
         body: ['DM Sans', 'sans-serif'],
       },
       fontSize: {
-        'hero-sm': ['clamp(3rem, 8vw, 5rem)', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
-        'hero-lg': ['clamp(4.5rem, 12vw, 10rem)', { lineHeight: '0.95', letterSpacing: '-0.04em' }],
+        'hero-sm': ['clamp(2rem, 8vw, 5rem)', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
+        'hero-lg': ['clamp(3rem, 10vw, 10rem)', { lineHeight: '0.95', letterSpacing: '-0.04em' }],
         'section-title': ['clamp(2rem, 4vw, 3.5rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
         'stat-xl': ['clamp(2.5rem, 5vw, 4.5rem)', { lineHeight: '1', letterSpacing: '-0.03em' }],
         'watermark': ['clamp(6rem, 15vw, 14rem)', { lineHeight: '1', letterSpacing: '-0.04em' }],

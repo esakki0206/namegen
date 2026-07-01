@@ -125,9 +125,11 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/90 backdrop-blur-xl border-b border-brand-border shadow-sm'
-          : 'bg-transparent'
+        isMobileOpen
+          ? 'bg-white border-b border-brand-border shadow-sm'
+          : isScrolled
+            ? 'bg-white/90 backdrop-blur-xl border-b border-brand-border shadow-sm'
+            : 'bg-transparent'
       }`}
     >
       <nav
@@ -200,7 +202,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-              className="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white/95 backdrop-blur-xl z-50 lg:hidden shadow-2xl"
+              className="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white backdrop-blur-xl z-50 lg:hidden shadow-2xl"
             >
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between px-6 h-16 border-b border-brand-border">

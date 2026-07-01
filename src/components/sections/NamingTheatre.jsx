@@ -209,7 +209,7 @@ export default function NamingTheatre() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.2 }}
-          className="mt-12 md:mt-16 flex items-center justify-center gap-6 text-ink-subtle"
+          className="mt-12 md:mt-16 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-ink-subtle"
         >
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-forge-teal text-lg">500+</span>

@@ -155,7 +155,7 @@ export default function ConstellationStats() {
           </div>
 
           {/* Stats grid */}
-          <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 py-14 md:py-20 px-8 md:px-12">
+          <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 py-12 md:py-20 px-4 sm:px-8 md:px-12">
             {STATS.map((stat, index) => (
               <motion.div
                 key={stat.label}
