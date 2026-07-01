@@ -55,7 +55,7 @@ export default function NamingTheatre() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-ink grain-overlay"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-ink grain-overlay pt-20 md:pt-24"
       aria-label="Name Nest — Where every dream is named"
       id="hero"
     >
@@ -100,7 +100,7 @@ export default function NamingTheatre() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8 md:mb-10"
+          className="mb-5 md:mb-6"
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-sm text-forge-teal text-xs font-body font-medium tracking-widest uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-forge-teal animate-pulse" />
@@ -113,7 +113,7 @@ export default function NamingTheatre() {
           variants={letterStagger}
           initial="hidden"
           animate="visible"
-          className="font-display font-extrabold text-hero-lg text-white mb-6 md:mb-8"
+          className="font-display font-extrabold text-hero-lg text-white mb-4 md:mb-6"
         >
           {'We Name'.split('').map((char, i) => (
             <motion.span
@@ -154,9 +154,9 @@ export default function NamingTheatre() {
           variants={heroReveal}
           initial="hidden"
           animate="visible"
-          className="mb-8 md:mb-10"
+          className="mb-5 md:mb-6"
         >
-          <div className="h-16 sm:h-20 md:h-24 flex items-center justify-center overflow-hidden">
+          <div className="h-12 sm:h-16 md:h-20 flex items-center justify-center overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.span
                 key={currentIndex}
@@ -177,7 +177,7 @@ export default function NamingTheatre() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="font-body text-ink-muted text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10 md:mb-12"
+          className="font-body text-ink-muted text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-8 md:mb-10"
         >
           India&apos;s most thoughtful naming studio — blending linguistic science
           with creative craft to give your brand a name that resonates, endures, and grows.
@@ -209,7 +209,7 @@ export default function NamingTheatre() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.2 }}
-          className="mt-12 md:mt-16 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-ink-subtle"
+          className="mt-8 md:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-ink-subtle"
         >
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-forge-teal text-lg">500+</span>
