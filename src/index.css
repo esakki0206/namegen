@@ -22,29 +22,12 @@
   --color-text-secondary: #334155;
   --color-text-muted: #64748B;
   --color-text-placeholder: #94A3B8;
-
-  /* Dark Homepage Palette */
-  --color-ink: #0C1220;
-  --color-ink-light: #111A2E;
-  --color-ink-lighter: #16213A;
-  --color-ink-surface: #1A2744;
-  --color-cream: #F5F0E8;
-  --color-cream-light: #FAFAF5;
-  --color-forge-teal: #2DD4BF;
-  --color-forge-cyan: #22D3EE;
-
   --gradient-primary: linear-gradient(135deg, #0D9488, #06B6D4);
   --gradient-primary-hover: linear-gradient(135deg, #0F766E, #0D9488);
   --gradient-gold: linear-gradient(135deg, #F59E0B, #F97316);
-  --gradient-teal-deep: linear-gradient(135deg, #0D9488, #134E4A);
-  --gradient-section-wash: linear-gradient(180deg, #FAFFFE, #F0FDFA);
-  --gradient-card-shimmer: linear-gradient(135deg, #FFFFFF, #F0FDFA);
-  --gradient-dark-hero: linear-gradient(180deg, #0C1220, #111A2E);
-  --gradient-dark-teal: linear-gradient(180deg, #0A2E2B, #0C1220);
-
+  --gradient-teal-deep: linear-gradient(135deg, #0D9488, #0369A1);
   --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(13,148,136,0.06);
   --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.06), 0 16px 40px rgba(13,148,136,0.1);
-
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-body: 'DM Sans', sans-serif;
 }
@@ -55,12 +38,17 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal overflow site-wide */
+    overflow-x: hidden;
   }
 
   body {
     @apply font-body text-text-primary bg-brand-bg;
     font-size: 1rem;
     line-height: 1.75;
+    overflow-x: hidden;
+    /* Prevent width blowout */
+    max-width: 100vw;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -68,10 +56,16 @@
     line-height: 1.2;
   }
 
-  /* Focus rings */
+  /* Focus rings - accessible teal */
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-teal-primary;
-    outline-style: solid;
+    outline: 2px solid #0D9488;
+    outline-offset: 2px;
+  }
+
+  /* Remove default button outline, rely on focus-visible */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
   }
 
   /* Selection */
@@ -79,32 +73,38 @@
     background-color: #0D9488;
     color: #FFFFFF;
   }
-
   ::-moz-selection {
     background-color: #0D9488;
     color: #FFFFFF;
+  }
+
+  /* Images are block by default to prevent gap */
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Prevent text from overflowing containers */
+  p, h1, h2, h3, h4, h5, h6, span, li {
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 }
 
 /* ─── Custom Scrollbar ─── */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: #F0FDFA;
 }
-
 ::-webkit-scrollbar-thumb {
   background: #99F6E4;
-  border-radius: 4px;
+  border-radius: 3px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: #14B8A6;
 }
-
-/* Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: #99F6E4 #F0FDFA;
@@ -112,58 +112,52 @@
 
 /* ─── Utility Classes ─── */
 @layer utilities {
+
+  /* Gradient text */
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, #0D9488, #06B6D4);
   }
-
   .gradient-text-gold {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, #F59E0B, #F97316);
   }
 
-  .gradient-text-light {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #2DD4BF, #22D3EE);
-  }
-
+  /* Gradient backgrounds */
   .gradient-bg-primary {
     background-image: linear-gradient(135deg, #0D9488, #06B6D4);
   }
-
   .gradient-bg-primary-hover {
     background-image: linear-gradient(135deg, #0F766E, #0D9488);
   }
-
   .gradient-bg-gold {
     background-image: linear-gradient(135deg, #F59E0B, #F97316);
   }
-
   .gradient-bg-teal-deep {
     background-image: linear-gradient(135deg, #0D9488, #0369A1);
   }
-
   .gradient-bg-section {
     background-image: linear-gradient(180deg, #FAFFFE, #F0FDFA);
   }
 
+  /* Dot pattern */
   .dot-pattern {
     background-image: radial-gradient(circle, #0D9488 0.8px, transparent 0.8px);
     background-size: 24px 24px;
   }
 
+  /* Float animations */
   .floating {
     animation: float 6s ease-in-out infinite;
   }
-
   .floating-slow {
     animation: float 8s ease-in-out infinite;
   }
-
   .floating-slower {
     animation: float 10s ease-in-out infinite;
   }
 
+  /* Shimmer */
   .shimmer {
     background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
     background-size: 200% 100%;
@@ -172,125 +166,24 @@
 
   /* Marquee fade edges */
   .marquee-fade {
-    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   }
 
-  /* ─── Dark Homepage Utilities ─── */
-
-  /* Film grain overlay */
-  .grain-overlay::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 256px 256px;
-    pointer-events: none;
-    z-index: 1;
-    animation: grain 0.5s steps(1) infinite;
-    opacity: 0.5;
+  /* Container utility */
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Liquid shimmer button effect */
-  .btn-liquid-shimmer {
-    position: relative;
-    overflow: hidden;
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-28;
   }
 
-  .btn-liquid-shimmer::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 20%,
-      rgba(255,255,255,0.15) 35%,
-      rgba(255,255,255,0.25) 40%,
-      rgba(255,255,255,0.15) 45%,
-      transparent 60%
-    );
-    background-size: 200% 100%;
-    animation: shimmer-liquid 3s ease-in-out infinite;
-  }
-
-  /* Morphing glow orb */
-  .morph-orb {
-    animation: morph-glow 8s ease-in-out infinite;
-  }
-
-  /* Scroll indicator bounce */
-  .scroll-indicator {
-    animation: float 2s ease-in-out infinite;
-  }
-
-  /* Horizontal scroll section */
-  .scroll-x-gallery {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 1rem;
-  }
-
-  .scroll-x-gallery::-webkit-scrollbar {
-    display: none;
-  }
-
-  .scroll-x-gallery > * {
-    scroll-snap-align: start;
-    flex-shrink: 0;
-  }
-
-  /* Progress line for process section */
-  .progress-line {
-    position: absolute;
-    left: 1.25rem;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      #2DD4BF 10%,
-      #2DD4BF 90%,
-      transparent 100%
-    );
-    opacity: 0.2;
-  }
-
-  /* Masonry layout helper */
-  .masonry-wall {
-    column-count: 1;
-    column-gap: 1.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .masonry-wall {
-      column-count: 2;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .masonry-wall {
-      column-count: 3;
-    }
-  }
-
-  .masonry-wall > * {
-    break-inside: avoid;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Constellation connectors */
-  .constellation-line {
-    position: absolute;
-    background: linear-gradient(90deg, transparent, rgba(45,212,191,0.15), transparent);
-    height: 1px;
-    pointer-events: none;
-  }
+  /* Safe area for mobile notch */
+  .safe-left { padding-left: env(safe-area-inset-left); }
+  .safe-right { padding-right: env(safe-area-inset-right); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 }
 
 /* ─── Reduced Motion ─── */
@@ -302,15 +195,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .grain-overlay::after {
-    animation: none !important;
-    opacity: 0.02 !important;
-  }
-
-  .btn-liquid-shimmer::after {
-    animation: none !important;
-    opacity: 0 !important;
   }
 }
